@@ -5,7 +5,26 @@
   flex-direction: column;
   cursor: pointer;
   border-radius: var(--radius-md);
-  overflow: visible; /* let shadow bleed out */
+  overflow: visible;
+  animation: tileIn 380ms ease both;
+  animation-delay: var(--stagger-delay, 0ms);
+}
+
+.tile:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+  border-radius: var(--radius-md);
+}
+
+@keyframes tileIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .posterWrapper {
@@ -18,7 +37,8 @@
   background: #1e2030;
 }
 
-.tile:hover .posterWrapper {
+.tile:hover .posterWrapper,
+.tile:focus-visible .posterWrapper {
   transform: scale(1.05) translateY(-4px);
   box-shadow: var(--shadow-card-hover);
 }
@@ -41,7 +61,8 @@
   transition: opacity var(--transition-base);
 }
 
-.tile:hover .overlay {
+.tile:hover .overlay,
+.tile:focus-visible .overlay {
   opacity: 1;
 }
 
@@ -98,7 +119,8 @@
   transition: transform var(--transition-base), box-shadow var(--transition-base);
 }
 
-.navTile:hover .navTileImage {
+.navTile:hover .navTileImage,
+.navTile:focus-visible .navTileImage {
   transform: scale(1.03) translateY(-4px);
   box-shadow: var(--shadow-card-hover);
 }

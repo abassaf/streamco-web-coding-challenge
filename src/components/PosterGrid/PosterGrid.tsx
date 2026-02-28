@@ -10,11 +10,12 @@ export function PosterGrid({ entries }: Props) {
   return (
     <div className={styles.wrapper}>
       <div className={styles.grid}>
-        {entries.map((entry) => (
+        {entries.map((entry, index) => (
           <PosterTile
             key={entry.title}
             title={entry.title}
             imageUrl={entry.images['Poster Art'].url}
+            index={index}
           />
         ))}
       </div>

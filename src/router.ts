@@ -2,8 +2,11 @@ import { createRouter, createRoute, createRootRoute } from '@tanstack/react-rout
 import { HomePage } from './pages/HomePage'
 import { SeriesPage } from './pages/SeriesPage'
 import { MoviesPage } from './pages/MoviesPage'
+import { NotFoundPage } from './pages/NotFoundPage'
 
-const rootRoute = createRootRoute()
+const rootRoute = createRootRoute({
+  notFoundComponent: NotFoundPage,
+})
 
 const homeRoute = createRoute({
   getParentRoute: () => rootRoute,

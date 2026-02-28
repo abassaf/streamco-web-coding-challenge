@@ -6,7 +6,7 @@
 }
 
 .card {
-  background: #fff;
+  background: var(--color-card-bg);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
   padding: 40px 48px;

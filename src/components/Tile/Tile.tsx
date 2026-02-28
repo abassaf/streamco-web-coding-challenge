@@ -1,19 +1,27 @@
+import type { CSSProperties } from 'react'
 import placeholderSrc from '../../assets/placeholder.png'
 import styles from './Tile.module.css'
 
 interface PosterTileProps {
   title: string
   imageUrl: string
+  index?: number
 }
 
-export function PosterTile({ title, imageUrl }: PosterTileProps) {
+export function PosterTile({ title, imageUrl, index = 0 }: PosterTileProps) {
+  const staggerStyle = {
+    '--stagger-delay': `${Math.min(index * 28, 420)}ms`,
+  } as CSSProperties
+
   return (
-    <div className={styles.tile}>
+    <div className={styles.tile} style={staggerStyle} tabIndex={0} role="article">
       <div className={styles.posterWrapper}>
         <img
           className={styles.poster}
           src={imageUrl}
           alt={title}
+          width={200}
+          height={300}
           loading="lazy"
           onError={(e) => {
             ;(e.currentTarget as HTMLImageElement).src = placeholderSrc

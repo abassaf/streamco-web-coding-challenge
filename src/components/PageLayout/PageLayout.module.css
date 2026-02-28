@@ -4,21 +4,83 @@
   min-height: 100vh;
 }
 
+/* ── Sub-header ────────────────────────────────────────────────────── */
 .subHeader {
   background: var(--color-surface-dark);
-  padding: 14px 32px;
+  padding: 0 24px;
 }
 
-.subHeader h1 {
+.subHeaderInner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 14px 8px;
+  display: flex;
+  align-items: center;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.backLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+  transition: background var(--transition-base);
+  flex-shrink: 0;
+}
+
+.backLink:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.backArrow {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.title {
   color: rgba(255, 255, 255, 0.9);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  margin: 0;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
+  margin: 0;
 }
 
+.countBadge {
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ── Main content with page-transition fade ────────────────────────── */
 .main {
   flex: 1;
   background: var(--color-surface);
+  animation: pageFadeIn 250ms ease both;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

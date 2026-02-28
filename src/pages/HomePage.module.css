@@ -1,11 +1,42 @@
 .hero {
+  background: radial-gradient(ellipse at 30% 50%, #0a1628 0%, #060810 100%);
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 56px 32px 72px;
+}
+
+.eyebrow {
+  color: var(--color-brand-to);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin: 0 0 16px;
   max-width: 1400px;
-  margin: 0 auto;
-  padding: 48px 32px 64px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.heading {
+  color: #fff;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0 0 40px;
+  max-width: 1400px;
+  width: 100%;
+  margin-inline: auto;
+  margin-bottom: 40px;
 }
 
 .tiles {
   display: flex;
   flex-wrap: wrap;
   gap: 28px;
+  max-width: 1400px;
+  width: 100%;
+  margin-inline: auto;
 }
