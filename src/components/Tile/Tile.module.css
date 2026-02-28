@@ -1,0 +1,70 @@
+.tile {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Poster tile — used on Series/Movies grids */
+.poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  display: block;
+  background: #222;
+}
+
+.title {
+  font-size: 0.8rem;
+  margin-top: 6px;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Nav tile — used on Home page */
+.navTile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  width: 180px;
+}
+
+.navTileImage {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  background: #222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.navTileImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.6;
+}
+
+.navTileLabel {
+  position: absolute;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-align: center;
+  font-family: 'Raleway', sans-serif;
+}
+
+.navTileTitle {
+  font-size: 0.85rem;
+  margin-top: 8px;
+  color: #0066cc;
+}

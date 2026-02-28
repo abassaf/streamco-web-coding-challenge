@@ -1,103 +1,138 @@
-# Stan Web Coding Challenge
+# DEMO Streaming — Stan Web Coding Challenge
 
-> Welcome to the Stan Web Coding Challenge!
+A responsive streaming catalogue app built with React, TypeScript, and Vite.
 
-## Overview
+---
 
-To complete this challenge, you will need to write a simple [Svelte](https://svelte.dev/), [React](https://react.dev/), or equivalent web app.
+## Setup & Run Instructions
 
-The purpose of this challenge is to assess your **skills and approach to composing a simple web app** given a set of screens and an API feed. We will also assess the **generated HTML, CSS, and JS** output.
+### Prerequisites
 
-This challenge is expected to take around 2-4 hours.
+- Node.js 18+ and npm 9+
 
-## The Challenge
+### Install dependencies
 
-It's pretty simple. Using the provided screens as a reference, you will need to build a set of components to render the app. You'll also need to request a JSON feed, filter that data, and use the relevant fields.
+```bash
+npm install
+```
 
-Although this is a basic exercise, we'll be looking for **simple, well-designed, performant, and tested code** in the submission.
+### Run in development mode
 
-Please include a `README` with the setup instructions, and any tests or other documentation you created as part of your solution.
+```bash
+npm run dev
+```
 
-You may also add the following information to your `README`:
+Open [http://localhost:5173](http://localhost:5173) in your browser.
 
-- How did you decide on the technical and architectural choices used as part of your solution?
-- Are there any improvements you could make to your submission?
-- What would you do differently if you were allocated more time?
+### Run tests
 
-## Details
+```bash
+npm test
+```
 
-You will need to build the following 3 pages:
+To run in watch mode:
 
-- A "Home" page
-- A "Series" page
-- A "Movies" page
+```bash
+npm run test:watch
+```
 
-The deployable solution should be built in a folder named **`dist`** with an entry point file of **`index.html`**.
+### Build for production
 
-Please create components for each part of the page (eg. header, content, footer, etc).
-Assets are provided in the `assets` folder.
+```bash
+npm run build
+```
 
-The pages should also be usable on mobile and tablet devices.
+The deployable output is placed in the `dist/` folder with `index.html` as the entry point.
 
-You can assume that you do not have to support legacy browsers without features such as `fetch` or `flexbox`.
+### Preview the production build
 
-### "Home" Page
+```bash
+npm run preview
+```
 
-Refer to the [screens/1-home.jpg](./screens/1-home.jpg) screen.
+---
 
-This will be your `index.html` screen.
+## Application Pages
 
-You will need to display 2 tiles, which link to the "Series" page and the "Movies" page.
+| Route | Description |
+|-------|-------------|
+| `/` | Home page — two navigation tiles linking to Series and Movies |
+| `/series` | Popular Series — filtered, sorted poster grid |
+| `/movies` | Popular Movies — filtered, sorted poster grid |
 
-### "Series" and "Movies" Pages
+---
 
-Refer to the [screens/2-series.jpg](./screens/2-series.jpg) and [screens/3-movies.jpg](./screens/3-movies.jpg) screens.
+## Technical & Architectural Choices
 
-For each page you will need to fetch this JSON feed [feed/sample.json](https://raw.githubusercontent.com/StreamCo/react-coding-challenge/master/feed/sample.json), then:
+### Vite + React + TypeScript
 
-- Display the first 21 `entries`
-- Where the entry has a `releaseYear` attribute value >= `2010`
-- Sorted by the `title` attribute value in ascending alphanumeric order
+Vite was chosen as the build tool because it offers near-instant dev server startup via native ES modules, fast HMR, and a zero-config TypeScript setup. React was chosen per the challenge brief; TypeScript adds type safety and makes data-shape contracts explicit (see `src/utils/types.ts`).
 
-For the "Series" page filter on:
+### TanStack Router
 
-- Where the entry has a `programType` attribute value of `series`
+TanStack Router was chosen over React Router because it is fully type-safe from route definition through to `Link` components — mismatched route paths are caught at compile time, not runtime. The route tree is defined in a single `src/router.ts` file, keeping routing co-located and easy to extend.
 
-For the "Movies" page filter on:
+### Plain CSS Modules
 
-- Where the entry has a `programType` attribute value of `movie`
+No third-party CSS framework was used, per the challenge constraint. CSS Modules provide locally-scoped class names without a runtime, keeping the stylesheet simple and free of naming collisions. A Google Fonts import for *Raleway* matches the brand aesthetic shown in the design screens.
 
-The attributes you should use to display the entries are:
+### Component Architecture
 
-- `title`
-- `images` → `Poster Art` → `url`
+```
+src/
+├── components/
+│   ├── ErrorMessage/     – Accessible error state (role="alert")
+│   ├── Footer/           – App footer with social & store links
+│   ├── Header/           – Blue-gradient navigation bar
+│   ├── LoadingSpinner/   – Accessible loading state (role="status")
+│   ├── PageLayout/       – Shared layout: Header + sub-header + main + Footer
+│   ├── PosterGrid/       – Responsive CSS Grid of poster tiles
+│   └── Tile/             – PosterTile (grid item) and NavTile (home page)
+├── pages/
+│   ├── HomePage.tsx
+│   ├── SeriesPage.tsx
+│   └── MoviesPage.tsx
+├── utils/
+│   ├── types.ts          – Shared TypeScript interfaces
+│   ├── feed.ts           – filterAndSortEntries() + fetchFeed()
+│   └── useFeed.ts        – Custom hook: loading / error / data states
+└── router.ts             – TanStack Router route tree
+```
 
-You will also need to handle the loading and error states of fetching the JSON feed:
+### Data Processing (`src/utils/feed.ts`)
 
-- "Loading" state [screens/1.1-loading.jpg](./screens/1.1-loading.jpg)
-- "Error" state [screens/1.2-error.jpg](./screens/1.2-error.jpg)
+The `filterAndSortEntries` function is a pure function that:
+1. Filters by `programType` (`series` | `movie`)
+2. Filters out entries with `releaseYear < 2010`
+3. Sorts alphabetically by `title` using `localeCompare` (handles non-ASCII titles correctly)
+4. Slices to the first 21 results
 
-## FAQ
+Keeping this logic in a pure function makes it trivial to test in isolation without any React rendering overhead.
 
-### What language, framework, build tool... should I use?
+### `useFeed` Custom Hook
 
-You may use whatever you like as long as the solution is built using [Svelte](https://svelte.dev/), [React](https://react.dev/), or an equivalent library.
+Encapsulates the fetch lifecycle (loading → success | error) with cleanup via a `cancelled` flag that prevents state updates on unmounted components.
 
-We prefer the use of [TypeScript](https://www.typescriptlang.org/).
+### Testing: Vitest + React Testing Library
 
-We prefer it if you did not use any third party CSS frameworks.
+Vitest integrates natively with Vite — the same transform pipeline is reused with no extra configuration. React Testing Library encourages testing from the user's perspective (querying by accessible role/text) rather than implementation details. There are **20 tests** across 5 test files.
 
-We also prefer the use of minimal dependencies.
+---
 
-## Useful Links
+## Potential Improvements
 
-- [Bitbucket](https://bitbucket.org/) - Source code hosting, with free private repositories for small teams.
-- [Google Fonts - Raleway](https://fonts.google.com/?selection.family=Raleway)
-- [Svelte](https://svelte.dev/)
-- [React](https://react.dev/)
+### With more time, I would:
 
-## Other Notes
+1. **Route-level data loading** — Move the `fetchFeed` call into TanStack Router's `loader` functions. This starts the network request before the component renders, avoids loading-state flicker, and integrates with the router's built-in pending/error UI.
 
-Please send through any other code or projects that you're proud of and would like to share with us.
+2. **Request deduplication / caching** — The series and movies pages both fetch the same JSON file. Adding a simple module-level cache (or integrating TanStack Query) would ensure the feed is only fetched once per session and reused across navigations.
 
-Any feedback on the coding challenge once you're done is also appreciated!
+3. **Image lazy loading with a placeholder skeleton** — Currently images show a broken state until they load. A CSS skeleton shimmer (animated gradient) would provide a polished perceived-performance improvement.
+
+4. **Accessibility audit** — Run axe-core / Lighthouse to audit colour contrast, focus management, and keyboard navigation, particularly for the poster grid tiles.
+
+5. **Error boundary** — Wrap the route components in a React Error Boundary so unexpected rendering errors are caught gracefully rather than crashing the whole page.
+
+6. **Pagination or virtual scrolling** — The challenge limits output to 21 items, but a real catalogue would have hundreds. A windowed list (`react-window`) or infinite scroll would be appropriate at scale.
+
+7. **End-to-end tests** — Add Playwright tests to assert the full user journey: landing on home, clicking "Popular Series", seeing the grid load, and verifying titles are correct.
