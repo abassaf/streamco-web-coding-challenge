@@ -15,10 +15,11 @@ interface Props {
 }
 
 const SORT_LABELS: Record<SortOption, string> = {
-  az:     'A → Z',
-  za:     'Z → A',
-  newest: 'Newest',
-  oldest: 'Oldest',
+  az:          'A → Z',
+  za:          'Z → A',
+  newest:      'Newest',
+  oldest:      'Oldest',
+  'top-rated': 'Top Rated',
 }
 
 const YEAR_LABELS: Record<YearRange, string> = {
@@ -111,6 +112,52 @@ export function ContentControls({
           {resultCount} {resultCount === 1 ? 'title' : 'titles'}
         </span>
       </div>
+
+      {/* Active filter chips */}
+      {(q !== '' || year !== 'all' || sort !== 'az') && (
+        <div className={styles.chips} role="group" aria-label="Active filters">
+          {q !== '' && (
+            <button
+              className={styles.chip}
+              onClick={() => onQChange('')}
+              aria-label={`Remove search filter: ${q}`}
+            >
+              "{q}" <span aria-hidden="true">×</span>
+            </button>
+          )}
+          {year !== 'all' && (
+            <button
+              className={styles.chip}
+              onClick={() => onYearChange('all')}
+              aria-label={`Remove year filter: ${YEAR_LABELS[year]}`}
+            >
+              {YEAR_LABELS[year]} <span aria-hidden="true">×</span>
+            </button>
+          )}
+          {sort !== 'az' && (
+            <button
+              className={styles.chip}
+              onClick={() => onSortChange('az')}
+              aria-label={`Remove sort filter: ${SORT_LABELS[sort]}`}
+            >
+              {SORT_LABELS[sort]} <span aria-hidden="true">×</span>
+            </button>
+          )}
+          {[q !== '', year !== 'all', sort !== 'az'].filter(Boolean).length >= 2 && (
+            <button
+              className={`${styles.chip} ${styles.chipClear}`}
+              onClick={() => {
+                onQChange('')
+                onYearChange('all')
+                onSortChange('az')
+              }}
+              aria-label="Clear all filters"
+            >
+              Clear all
+            </button>
+          )}
+        </div>
+      )}
     </div>
   )
 }

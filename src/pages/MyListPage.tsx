@@ -10,6 +10,8 @@ import { Modal } from '../components/Modal/Modal'
 import { useAllEntries } from '../utils/useFeed'
 import { useFavouritesContext } from '../utils/FavouritesContext'
 import { useViewMode } from '../utils/useViewMode'
+import { useRatings } from '../utils/useRatings'
+import { useHistory } from '../utils/useHistory'
 import { searchEntries, filterByYearRange, sortEntries } from '../utils/feed'
 import type { Entry } from '../utils/types'
 import styles from './MyListPage.module.css'
@@ -20,7 +22,14 @@ export function MyListPage() {
   const { entries: allEntries, loading, error } = useAllEntries()
   const { favourites, toggleFavourite, isFavourite } = useFavouritesContext()
   const [viewMode, setViewMode] = useViewMode()
+  const { ratings, setRating, getRating } = useRatings()
+  const { addToHistory } = useHistory()
   const [selectedEntry, setSelectedEntry] = useState<Entry | null>(null)
+
+  const openEntry = (entry: Entry) => {
+    addToHistory(entry.title)
+    setSelectedEntry(entry)
+  }
 
   const hasFavourites = useMemo(
     () => allEntries.some((e) => favourites.has(e.title)),
@@ -31,8 +40,8 @@ export function MyListPage() {
     let result = allEntries.filter((e) => favourites.has(e.title))
     if (q) result = searchEntries(result, q)
     result = filterByYearRange(result, year)
-    return sortEntries(result, sort)
-  }, [allEntries, favourites, q, sort, year])
+    return sortEntries(result, sort, ratings)
+  }, [allEntries, favourites, q, sort, year, ratings])
 
   const relatedEntries = useMemo((): Entry[] => {
     if (!selectedEntry) return []
@@ -49,7 +58,8 @@ export function MyListPage() {
 
   const handleSurprise = useCallback(() => {
     if (myEntries.length === 0) return
-    setSelectedEntry(myEntries[Math.floor(Math.random() * myEntries.length)])
+    openEntry(myEntries[Math.floor(Math.random() * myEntries.length)])
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [myEntries])
 
   return (
@@ -90,16 +100,18 @@ export function MyListPage() {
           {viewMode === 'grid' ? (
             <PosterGrid
               entries={myEntries}
-              onSelect={setSelectedEntry}
+              onSelect={openEntry}
               favourites={favourites}
               onToggleFavourite={toggleFavourite}
+              ratings={ratings}
             />
           ) : (
             <ListView
               entries={myEntries}
-              onSelect={setSelectedEntry}
+              onSelect={openEntry}
               favourites={favourites}
               onToggleFavourite={toggleFavourite}
+              ratings={ratings}
             />
           )}
         </>
@@ -112,7 +124,9 @@ export function MyListPage() {
           onToggleFavourite={() => toggleFavourite(selectedEntry.title)}
           onClose={() => setSelectedEntry(null)}
           relatedEntries={relatedEntries}
-          onSelectRelated={setSelectedEntry}
+          onSelectRelated={openEntry}
+          rating={getRating(selectedEntry.title)}
+          onRate={(star) => setRating(selectedEntry.title, star)}
         />
       )}
     </PageLayout>

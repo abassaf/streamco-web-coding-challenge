@@ -1,5 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
+import userEvent from '@testing-library/user-event'
 import {
   createMemoryHistory,
   createRouter,
@@ -63,5 +64,23 @@ describe('Header', () => {
     localStorage.setItem('demo-streaming-favourites', JSON.stringify(['Show A', 'Show B']))
     await renderWithRouter(<Header />)
     await waitFor(() => expect(screen.getByText('2')).toBeInTheDocument())
+  })
+
+  it('renders theme toggle button', async () => {
+    await renderWithRouter(<Header />)
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: /switch to dark mode/i })).toBeInTheDocument(),
+    )
+  })
+
+  it('theme toggle button changes theme on click', async () => {
+    const user = userEvent.setup()
+    await renderWithRouter(<Header />)
+    const toggleBtn = await screen.findByRole('button', { name: /switch to dark mode/i })
+    await user.click(toggleBtn)
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: /switch to light mode/i })).toBeInTheDocument(),
+    )
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark')
   })
 })

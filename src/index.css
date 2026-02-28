@@ -37,7 +37,7 @@
 
 /* ── Dark mode ─────────────────────────────────────────────────────── */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --color-surface: #0d0f14;
     --color-surface-dark: #070809;
     --color-card-bg: #1c1f2b;
@@ -48,6 +48,19 @@
     --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.5);
     --shadow-card-hover: 0 12px 36px rgba(0, 0, 0, 0.7);
   }
+}
+
+/* Manual dark theme override (takes precedence over media query) */
+:root[data-theme="dark"] {
+  --color-surface: #0d0f14;
+  --color-surface-dark: #070809;
+  --color-card-bg: #1c1f2b;
+  --color-text: #e8eaf0;
+  --color-text-muted: #9ca3af;
+  --color-skeleton-base: #1e2230;
+  --color-skeleton-highlight: #272b3c;
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.5);
+  --shadow-card-hover: 0 12px 36px rgba(0, 0, 0, 0.7);
 }
 
 /* ── Base ──────────────────────────────────────────────────────────── */

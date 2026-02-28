@@ -1,5 +1,7 @@
 import type { CSSProperties } from 'react'
 import placeholderSrc from '../../assets/placeholder.png'
+import type { StarRating } from '../../utils/types'
+import { RatingStars } from '../RatingStars/RatingStars'
 import styles from './Tile.module.css'
 
 interface PosterTileProps {
@@ -7,6 +9,7 @@ interface PosterTileProps {
   imageUrl: string
   index?: number
   isFavourite?: boolean
+  rating?: StarRating
   onSelect?: () => void
   onToggleFavourite?: () => void
 }
@@ -16,6 +19,7 @@ export function PosterTile({
   imageUrl,
   index = 0,
   isFavourite = false,
+  rating,
   onSelect,
   onToggleFavourite,
 }: PosterTileProps) {
@@ -45,6 +49,11 @@ export function PosterTile({
           />
           <div className={styles.overlay} aria-hidden="true">
             <span className={styles.overlayTitle}>{title}</span>
+            {rating !== undefined && (
+              <span className={styles.overlayRating}>
+                <RatingStars rating={rating} size="sm" />
+              </span>
+            )}
           </div>
         </button>
 

@@ -1,4 +1,4 @@
-import type { Entry, ProgramType, SortOption, YearRange } from './types'
+import type { Entry, ProgramType, Ratings, SortOption, YearRange } from './types'
 
 const MIN_RELEASE_YEAR = 2010
 const MAX_ENTRIES = 21
@@ -34,19 +34,24 @@ export function filterByYearRange(entries: Entry[], range: YearRange): Entry[] {
   }
 }
 
-export function sortEntries(entries: Entry[], sort: SortOption): Entry[] {
+export function sortEntries(entries: Entry[], sort: SortOption, ratings: Ratings = {}): Entry[] {
   const copy = [...entries]
   switch (sort) {
-    case 'az':     return copy.sort((a, b) => a.title.localeCompare(b.title))
-    case 'za':     return copy.sort((a, b) => b.title.localeCompare(a.title))
-    case 'newest': return copy.sort((a, b) => b.releaseYear - a.releaseYear)
-    case 'oldest': return copy.sort((a, b) => a.releaseYear - b.releaseYear)
+    case 'az':        return copy.sort((a, b) => a.title.localeCompare(b.title))
+    case 'za':        return copy.sort((a, b) => b.title.localeCompare(a.title))
+    case 'newest':    return copy.sort((a, b) => b.releaseYear - a.releaseYear)
+    case 'oldest':    return copy.sort((a, b) => a.releaseYear - b.releaseYear)
+    case 'top-rated': return copy.sort((a, b) => {
+      const ra = ratings[a.title] ?? 0
+      const rb = ratings[b.title] ?? 0
+      return rb - ra
+    })
   }
 }
 
 // ── Validation helpers used by the router ──────────────────────────
 
-const VALID_SORTS: SortOption[] = ['az', 'za', 'newest', 'oldest']
+const VALID_SORTS: SortOption[] = ['az', 'za', 'newest', 'oldest', 'top-rated']
 const VALID_YEARS: YearRange[]  = ['all', '2020s', '2015-2019', '2010-2014']
 
 export function isValidSort(v: unknown): v is SortOption {

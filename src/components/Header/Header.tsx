@@ -1,9 +1,11 @@
 import { Link } from '@tanstack/react-router'
 import { useFavouritesContext } from '../../utils/FavouritesContext'
+import { useTheme } from '../../utils/useTheme'
 import styles from './Header.module.css'
 
 export function Header() {
   const { favourites } = useFavouritesContext()
+  const [theme, toggleTheme] = useTheme()
   return (
     <header className={styles.header}>
       <div className={styles.left}>
@@ -41,6 +43,14 @@ export function Header() {
         </nav>
       </div>
       <nav className={styles.nav} aria-label="Account navigation">
+        <button
+          className={styles.themeBtn}
+          onClick={toggleTheme}
+          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+        >
+          {theme === 'dark' ? '☀️' : '🌙'}
+        </button>
         <a href="#" className={styles.loginLink}>
           Log in
         </a>

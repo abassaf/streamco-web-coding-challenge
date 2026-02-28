@@ -1,4 +1,4 @@
-import type { Entry } from '../../utils/types'
+import type { Entry, Ratings } from '../../utils/types'
 import { PosterTile } from '../Tile/Tile'
 import styles from './PosterGrid.module.css'
 
@@ -10,6 +10,7 @@ interface Props {
   onSelect?: (entry: Entry) => void
   favourites?: Set<string>
   onToggleFavourite?: (title: string) => void
+  ratings?: Ratings
 }
 
 export function PosterGrid({
@@ -20,6 +21,7 @@ export function PosterGrid({
   onSelect,
   favourites,
   onToggleFavourite,
+  ratings,
 }: Props) {
   if (entries.length === 0) {
     return <p className={styles.empty}>No titles found matching your filters.</p>
@@ -36,6 +38,7 @@ export function PosterGrid({
               imageUrl={entry.images['Poster Art'].url}
               index={index}
               isFavourite={favourites?.has(entry.title) ?? false}
+              rating={ratings?.[entry.title]}
               onSelect={onSelect ? () => onSelect(entry) : undefined}
               onToggleFavourite={
                 onToggleFavourite ? () => onToggleFavourite(entry.title) : undefined

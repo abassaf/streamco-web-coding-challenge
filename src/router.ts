@@ -3,6 +3,7 @@ import { HomePage } from './pages/HomePage'
 import { SeriesPage } from './pages/SeriesPage'
 import { MoviesPage } from './pages/MoviesPage'
 import { MyListPage } from './pages/MyListPage'
+import { EntryPage } from './pages/EntryPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { isValidSort, isValidYearRange } from './utils/feed'
 import type { CatalogueSearch } from './utils/types'
@@ -46,7 +47,13 @@ const myListRoute = createRoute({
   validateSearch: validateCatalogueSearch,
 })
 
-const routeTree = rootRoute.addChildren([homeRoute, seriesRoute, moviesRoute, myListRoute])
+const entryRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/entry/$slug',
+  component: EntryPage,
+})
+
+const routeTree = rootRoute.addChildren([homeRoute, seriesRoute, moviesRoute, myListRoute, entryRoute])
 
 export const router = createRouter({ routeTree })
 

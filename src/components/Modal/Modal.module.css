@@ -136,6 +136,13 @@
   flex: 1;
 }
 
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+
 .favBtn {
   align-self: flex-start;
   background: transparent;
@@ -148,7 +155,20 @@
   border-radius: 999px;
   cursor: pointer;
   transition: background var(--transition-base), color var(--transition-base);
-  margin-top: auto;
+}
+
+.detailLink {
+  font-size: 0.82rem;
+  color: var(--color-brand-to);
+  text-decoration: none;
+  font-weight: 500;
+  align-self: flex-start;
+  transition: opacity var(--transition-base);
+}
+
+.detailLink:hover {
+  opacity: 0.75;
+  text-decoration: underline;
 }
 
 .favBtn:hover {

@@ -145,6 +145,48 @@
   margin-left: auto;
 }
 
+/* ── Filter chips ───────────────────────────────────────────────── */
+.chips {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(0, 153, 230, 0.12);
+  border: 1px solid rgba(0, 153, 230, 0.3);
+  color: var(--color-brand-to);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background var(--transition-base), border-color var(--transition-base);
+}
+
+.chip:hover {
+  background: rgba(0, 153, 230, 0.22);
+  border-color: rgba(0, 153, 230, 0.5);
+}
+
+.chipClear {
+  background: rgba(128, 128, 128, 0.1);
+  border-color: rgba(128, 128, 128, 0.25);
+  color: var(--color-text-muted);
+}
+
+.chipClear:hover {
+  background: rgba(128, 128, 128, 0.2);
+  border-color: rgba(128, 128, 128, 0.4);
+}
+
 @media (max-width: 500px) {
   .inner {
     padding: 10px 16px;
@@ -159,5 +201,9 @@
 
   .resultCount {
     display: none;
+  }
+
+  .chips {
+    padding: 0 16px 8px;
   }
 }

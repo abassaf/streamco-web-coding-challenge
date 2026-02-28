@@ -81,4 +81,72 @@ describe('ContentControls', () => {
     await user.click(screen.getByRole('button', { name: /surprise me/i }))
     expect(onSurprise).toHaveBeenCalledOnce()
   })
+
+  // ── Filter chip tests ─────────────────────────────────────────────
+  it('shows no chips when all filters are default', () => {
+    render(<ContentControls {...baseProps} />)
+    expect(screen.queryByRole('group', { name: /active filters/i })).toBeNull()
+  })
+
+  it('shows a chip when search query is active', () => {
+    render(<ContentControls {...baseProps} q="breaking" />)
+    expect(screen.getByRole('button', { name: /remove search filter/i })).toBeInTheDocument()
+  })
+
+  it('shows a chip when year filter is active', () => {
+    render(<ContentControls {...baseProps} year="2020s" />)
+    expect(screen.getByRole('button', { name: /remove year filter/i })).toBeInTheDocument()
+  })
+
+  it('shows a chip when sort is non-default', () => {
+    render(<ContentControls {...baseProps} sort="newest" />)
+    expect(screen.getByRole('button', { name: /remove sort filter/i })).toBeInTheDocument()
+  })
+
+  it('clicking search chip calls onQChange with empty string', async () => {
+    const user = userEvent.setup()
+    const onQChange = vi.fn()
+    render(<ContentControls {...baseProps} q="breaking" onQChange={onQChange} />)
+    await user.click(screen.getByRole('button', { name: /remove search filter/i }))
+    expect(onQChange).toHaveBeenCalledWith('')
+  })
+
+  it('clicking year chip calls onYearChange with "all"', async () => {
+    const user = userEvent.setup()
+    const onYearChange = vi.fn()
+    render(<ContentControls {...baseProps} year="2020s" onYearChange={onYearChange} />)
+    await user.click(screen.getByRole('button', { name: /remove year filter/i }))
+    expect(onYearChange).toHaveBeenCalledWith('all')
+  })
+
+  it('shows "Clear all" chip when 2+ filters are active', () => {
+    render(<ContentControls {...baseProps} q="breaking" year="2020s" />)
+    expect(screen.getByRole('button', { name: /clear all/i })).toBeInTheDocument()
+  })
+
+  it('does not show "Clear all" chip when only 1 filter is active', () => {
+    render(<ContentControls {...baseProps} q="breaking" />)
+    expect(screen.queryByRole('button', { name: /clear all/i })).toBeNull()
+  })
+
+  it('clicking "Clear all" chip resets all filters', async () => {
+    const user = userEvent.setup()
+    const onQChange = vi.fn()
+    const onYearChange = vi.fn()
+    const onSortChange = vi.fn()
+    render(
+      <ContentControls
+        {...baseProps}
+        q="breaking"
+        year="2020s"
+        onQChange={onQChange}
+        onYearChange={onYearChange}
+        onSortChange={onSortChange}
+      />,
+    )
+    await user.click(screen.getByRole('button', { name: /clear all/i }))
+    expect(onQChange).toHaveBeenCalledWith('')
+    expect(onYearChange).toHaveBeenCalledWith('all')
+    expect(onSortChange).toHaveBeenCalledWith('az')
+  })
 })

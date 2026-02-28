@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
-import type { Entry } from '../../utils/types'
+import { Link } from '@tanstack/react-router'
+import type { Entry, StarRating } from '../../utils/types'
+import { RatingStars } from '../RatingStars/RatingStars'
 import styles from './Modal.module.css'
 
 interface Props {
@@ -10,11 +12,13 @@ interface Props {
   onClose: () => void
   relatedEntries?: Entry[]
   onSelectRelated?: (entry: Entry) => void
+  rating?: StarRating
+  onRate?: (star: StarRating) => void
 }
 
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
 
-export function Modal({ entry, isFavourite, onToggleFavourite, onClose, relatedEntries, onSelectRelated }: Props) {
+export function Modal({ entry, isFavourite, onToggleFavourite, onClose, relatedEntries, onSelectRelated, rating, onRate }: Props) {
   const dialogRef = useRef<HTMLDivElement>(null)
   const closeBtnRef = useRef<HTMLButtonElement>(null)
 
@@ -87,18 +91,30 @@ export function Modal({ entry, isFavourite, onToggleFavourite, onClose, relatedE
               <span className={styles.badgeYear}>{entry.releaseYear}</span>
             </div>
 
+            <RatingStars rating={rating} onRate={onRate} size="md" />
+
             <h2 id="modal-title" className={styles.title}>
               {entry.title}
             </h2>
 
             <p className={styles.description}>{entry.description}</p>
 
-            <button
-              className={`${styles.favBtn} ${isFavourite ? styles.favBtnActive : ''}`}
-              onClick={onToggleFavourite}
-            >
-              {isFavourite ? '♥ Saved to My List' : '♡ Add to My List'}
-            </button>
+            <div className={styles.actions}>
+              <button
+                className={`${styles.favBtn} ${isFavourite ? styles.favBtnActive : ''}`}
+                onClick={onToggleFavourite}
+              >
+                {isFavourite ? '♥ Saved to My List' : '♡ Add to My List'}
+              </button>
+              <Link
+                to="/entry/$slug"
+                params={{ slug: encodeURIComponent(entry.title) }}
+                className={styles.detailLink}
+                onClick={onClose}
+              >
+                View full details →
+              </Link>
+            </div>
           </div>
         </div>
 

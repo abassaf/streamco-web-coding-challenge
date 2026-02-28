@@ -1,4 +1,5 @@
-import type { Entry } from '../../utils/types'
+import type { Entry, Ratings } from '../../utils/types'
+import { RatingStars } from '../RatingStars/RatingStars'
 import styles from './ListView.module.css'
 
 interface Props {
@@ -9,6 +10,7 @@ interface Props {
   onSelect?: (entry: Entry) => void
   favourites?: Set<string>
   onToggleFavourite?: (title: string) => void
+  ratings?: Ratings
 }
 
 export function ListView({
@@ -19,6 +21,7 @@ export function ListView({
   onSelect,
   favourites,
   onToggleFavourite,
+  ratings,
 }: Props) {
   if (entries.length === 0) {
     return <p className={styles.empty}>No titles found matching your filters.</p>
@@ -29,6 +32,7 @@ export function ListView({
       <div className={styles.list}>
         {entries.map((entry, index) => {
           const isFav = favourites?.has(entry.title) ?? false
+          const entryRating = ratings?.[entry.title]
           return (
             <div
               key={entry.title}
@@ -57,6 +61,9 @@ export function ListView({
                   <div className={styles.meta}>
                     <span className={styles.badge}>{entry.programType === 'series' ? 'Series' : 'Movie'}</span>
                     <span className={styles.year}>{entry.releaseYear}</span>
+                    {entryRating !== undefined && (
+                      <RatingStars rating={entryRating} size="sm" />
+                    )}
                   </div>
                   <p className={styles.title}>{entry.title}</p>
                   <p className={styles.description}>{entry.description}</p>

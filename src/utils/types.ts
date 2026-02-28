@@ -21,7 +21,13 @@ export interface Feed {
 
 export type ProgramType = 'series' | 'movie'
 
-export type SortOption = 'az' | 'za' | 'newest' | 'oldest'
+export type SortOption = 'az' | 'za' | 'newest' | 'oldest' | 'top-rated'
+
+export type StarRating = 1 | 2 | 3 | 4 | 5
+
+export interface Ratings {
+  [title: string]: StarRating
+}
 
 export type YearRange = 'all' | '2020s' | '2015-2019' | '2010-2014'
 
