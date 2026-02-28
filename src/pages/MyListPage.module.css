@@ -1,0 +1,58 @@
+.empty {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 80px 24px;
+}
+
+.emptyCard {
+  background: var(--color-card-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 48px 56px;
+  text-align: center;
+  max-width: 440px;
+  width: 100%;
+}
+
+.emptyIcon {
+  font-size: 2.8rem;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.emptyHeading {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0 0 8px;
+}
+
+.emptyText {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin: 0 0 28px;
+}
+
+.browseLinks {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.browseLink {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--color-brand-from), var(--color-brand-to));
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 10px 24px;
+  border-radius: 999px;
+  transition: opacity var(--transition-base);
+}
+
+.browseLink:hover {
+  opacity: 0.88;
+}

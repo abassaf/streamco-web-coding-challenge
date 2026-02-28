@@ -10,10 +10,10 @@ export function HomePage() {
         <p className={styles.eyebrow}>Browse</p>
         <h2 className={styles.heading}>What do you want to watch?</h2>
         <div className={styles.tiles}>
-          <Link to="/series" style={{ textDecoration: 'none' }}>
+          <Link to="/series" search={{ q: '', sort: 'az', year: 'all' }} style={{ textDecoration: 'none' }}>
             <NavTile label="SERIES" linkTitle="Popular Series" />
           </Link>
-          <Link to="/movies" style={{ textDecoration: 'none' }}>
+          <Link to="/movies" search={{ q: '', sort: 'az', year: 'all' }} style={{ textDecoration: 'none' }}>
             <NavTile label="MOVIES" linkTitle="Popular Movies" />
           </Link>
         </div>

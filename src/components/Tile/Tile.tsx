@@ -6,33 +6,60 @@ interface PosterTileProps {
   title: string
   imageUrl: string
   index?: number
+  isFavourite?: boolean
+  onSelect?: () => void
+  onToggleFavourite?: () => void
 }
 
-export function PosterTile({ title, imageUrl, index = 0 }: PosterTileProps) {
+export function PosterTile({
+  title,
+  imageUrl,
+  index = 0,
+  isFavourite = false,
+  onSelect,
+  onToggleFavourite,
+}: PosterTileProps) {
   const staggerStyle = {
     '--stagger-delay': `${Math.min(index * 28, 420)}ms`,
   } as CSSProperties
 
   return (
-    <div className={styles.tile} style={staggerStyle} tabIndex={0} role="article">
+    <article className={styles.tile} style={staggerStyle}>
       <div className={styles.posterWrapper}>
-        <img
-          className={styles.poster}
-          src={imageUrl}
-          alt={title}
-          width={200}
-          height={300}
-          loading="lazy"
-          onError={(e) => {
-            ;(e.currentTarget as HTMLImageElement).src = placeholderSrc
-          }}
-        />
-        <div className={styles.overlay} aria-hidden="true">
-          <span className={styles.overlayTitle}>{title}</span>
-        </div>
+        <button
+          className={styles.posterBtn}
+          onClick={onSelect}
+          aria-label={`View details for ${title}`}
+          tabIndex={onSelect ? 0 : -1}
+        >
+          <img
+            className={styles.poster}
+            src={imageUrl}
+            alt={title}
+            width={200}
+            height={300}
+            loading="lazy"
+            onError={(e) => {
+              ;(e.currentTarget as HTMLImageElement).src = placeholderSrc
+            }}
+          />
+          <div className={styles.overlay} aria-hidden="true">
+            <span className={styles.overlayTitle}>{title}</span>
+          </div>
+        </button>
+
+        {onToggleFavourite !== undefined && (
+          <button
+            className={`${styles.heartBtn} ${isFavourite ? styles.heartBtnActive : ''}`}
+            onClick={(e) => { e.stopPropagation(); onToggleFavourite() }}
+            aria-label={isFavourite ? `Remove ${title} from My List` : `Add ${title} to My List`}
+          >
+            {isFavourite ? '♥' : '♡'}
+          </button>
+        )}
       </div>
       <span className={styles.title}>{title}</span>
-    </div>
+    </article>
   )
 }
 

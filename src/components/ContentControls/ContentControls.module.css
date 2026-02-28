@@ -1,0 +1,109 @@
+.bar {
+  background: var(--color-card-bg);
+  border-bottom: 1px solid rgba(128, 128, 128, 0.12);
+}
+
+.inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 12px 32px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ── Search ─────────────────────────────────────────────────────── */
+.searchWrapper {
+  position: relative;
+  flex: 1;
+  min-width: 180px;
+  max-width: 340px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  pointer-events: none;
+  line-height: 1;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 8px 12px 8px 34px;
+  border: 1.5px solid rgba(128, 128, 128, 0.2);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.875rem;
+  transition: border-color var(--transition-base);
+  outline: none;
+}
+
+.searchInput::placeholder {
+  color: var(--color-text-muted);
+}
+
+.searchInput:focus {
+  border-color: var(--color-brand-to);
+}
+
+/* ── Selects ────────────────────────────────────────────────────── */
+.controls {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.select {
+  padding: 7px 32px 7px 12px;
+  border: 1.5px solid rgba(128, 128, 128, 0.2);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%236b7280'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  transition: border-color var(--transition-base);
+  outline: none;
+}
+
+.select:focus {
+  border-color: var(--color-brand-to);
+}
+
+/* ── Result count ───────────────────────────────────────────────── */
+.resultCount {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+@media (max-width: 500px) {
+  .inner {
+    padding: 10px 16px;
+    gap: 8px;
+  }
+
+  .searchWrapper {
+    max-width: 100%;
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+
+  .resultCount {
+    display: none;
+  }
+}

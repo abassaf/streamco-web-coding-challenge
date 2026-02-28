@@ -11,6 +11,7 @@ export function Header() {
         <nav className={styles.pageNav} aria-label="Main navigation">
           <Link
             to="/series"
+            search={{ q: '', sort: 'az', year: 'all' }}
             className={styles.pageLink}
             activeProps={{ className: `${styles.pageLink} ${styles.pageLinkActive}` }}
           >
@@ -18,10 +19,19 @@ export function Header() {
           </Link>
           <Link
             to="/movies"
+            search={{ q: '', sort: 'az', year: 'all' }}
             className={styles.pageLink}
             activeProps={{ className: `${styles.pageLink} ${styles.pageLinkActive}` }}
           >
             Movies
+          </Link>
+          <Link
+            to="/my-list"
+            search={{ sort: 'az' }}
+            className={styles.pageLink}
+            activeProps={{ className: `${styles.pageLink} ${styles.pageLinkActive}` }}
+          >
+            My List
           </Link>
         </nav>
       </div>

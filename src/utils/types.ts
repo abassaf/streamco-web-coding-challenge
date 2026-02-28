@@ -20,3 +20,13 @@ export interface Feed {
 }
 
 export type ProgramType = 'series' | 'movie'
+
+export type SortOption = 'az' | 'za' | 'newest' | 'oldest'
+
+export type YearRange = 'all' | '2020s' | '2015-2019' | '2010-2014'
+
+export interface CatalogueSearch {
+  q: string
+  sort: SortOption
+  year: YearRange
+}

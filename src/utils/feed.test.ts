@@ -1,5 +1,12 @@
 import { describe, it, expect } from 'vitest'
-import { filterAndSortEntries } from './feed'
+import {
+  filterAndSortEntries,
+  searchEntries,
+  filterByYearRange,
+  sortEntries,
+  isValidSort,
+  isValidYearRange,
+} from './feed'
 import type { Entry } from './types'
 
 function makeEntry(overrides: Partial<Entry> = {}): Entry {
@@ -12,6 +19,8 @@ function makeEntry(overrides: Partial<Entry> = {}): Entry {
     ...overrides,
   }
 }
+
+// ── filterAndSortEntries (original, unchanged) ─────────────────────
 
 describe('filterAndSortEntries', () => {
   it('filters by programType — keeps only series', () => {
@@ -81,12 +90,153 @@ describe('filterAndSortEntries', () => {
   })
 
   it('does not mutate the original entries array', () => {
-    const entries = [
-      makeEntry({ title: 'Zebra' }),
-      makeEntry({ title: 'Apple' }),
-    ]
+    const entries = [makeEntry({ title: 'Zebra' }), makeEntry({ title: 'Apple' })]
     const original = [...entries]
     filterAndSortEntries(entries, 'series')
     expect(entries.map((e) => e.title)).toEqual(original.map((e) => e.title))
+  })
+})
+
+// ── searchEntries ──────────────────────────────────────────────────
+
+describe('searchEntries', () => {
+  const entries = [
+    makeEntry({ title: 'Wolf Creek' }),
+    makeEntry({ title: 'Wonder Woman' }),
+    makeEntry({ title: 'Rake' }),
+  ]
+
+  it('returns all entries when query is empty', () => {
+    expect(searchEntries(entries, '')).toHaveLength(3)
+  })
+
+  it('returns all entries when query is whitespace only', () => {
+    expect(searchEntries(entries, '   ')).toHaveLength(3)
+  })
+
+  it('filters case-insensitively by title', () => {
+    const result = searchEntries(entries, 'wolf')
+    expect(result).toHaveLength(1)
+    expect(result[0].title).toBe('Wolf Creek')
+  })
+
+  it('matches partial substrings', () => {
+    const result = searchEntries(entries, 'wo')
+    expect(result.map((e) => e.title)).toEqual(['Wolf Creek', 'Wonder Woman'])
+  })
+
+  it('returns empty array when nothing matches', () => {
+    expect(searchEntries(entries, 'zzz')).toHaveLength(0)
+  })
+
+  it('does not mutate the original array', () => {
+    const copy = [...entries]
+    searchEntries(entries, 'wolf')
+    expect(entries).toEqual(copy)
+  })
+})
+
+// ── filterByYearRange ──────────────────────────────────────────────
+
+describe('filterByYearRange', () => {
+  const entries = [
+    makeEntry({ title: '2010 Show', releaseYear: 2010 }),
+    makeEntry({ title: '2014 Show', releaseYear: 2014 }),
+    makeEntry({ title: '2015 Show', releaseYear: 2015 }),
+    makeEntry({ title: '2019 Show', releaseYear: 2019 }),
+    makeEntry({ title: '2020 Show', releaseYear: 2020 }),
+    makeEntry({ title: '2022 Show', releaseYear: 2022 }),
+  ]
+
+  it('"all" returns every entry', () => {
+    expect(filterByYearRange(entries, 'all')).toHaveLength(6)
+  })
+
+  it('"2020s" returns only 2020 and later', () => {
+    const result = filterByYearRange(entries, '2020s')
+    expect(result.map((e) => e.releaseYear)).toEqual([2020, 2022])
+  })
+
+  it('"2015-2019" returns entries from 2015 to 2019 inclusive', () => {
+    const result = filterByYearRange(entries, '2015-2019')
+    expect(result.map((e) => e.releaseYear)).toEqual([2015, 2019])
+  })
+
+  it('"2010-2014" returns entries from 2010 to 2014 inclusive', () => {
+    const result = filterByYearRange(entries, '2010-2014')
+    expect(result.map((e) => e.releaseYear)).toEqual([2010, 2014])
+  })
+
+  it('does not mutate the original array', () => {
+    const copy = [...entries]
+    filterByYearRange(entries, '2020s')
+    expect(entries).toEqual(copy)
+  })
+})
+
+// ── sortEntries ────────────────────────────────────────────────────
+
+describe('sortEntries', () => {
+  const entries = [
+    makeEntry({ title: 'Zebra', releaseYear: 2015 }),
+    makeEntry({ title: 'Apple', releaseYear: 2020 }),
+    makeEntry({ title: 'Mango', releaseYear: 2010 }),
+  ]
+
+  it('"az" sorts by title A→Z', () => {
+    const result = sortEntries(entries, 'az')
+    expect(result.map((e) => e.title)).toEqual(['Apple', 'Mango', 'Zebra'])
+  })
+
+  it('"za" sorts by title Z→A', () => {
+    const result = sortEntries(entries, 'za')
+    expect(result.map((e) => e.title)).toEqual(['Zebra', 'Mango', 'Apple'])
+  })
+
+  it('"newest" sorts by releaseYear descending', () => {
+    const result = sortEntries(entries, 'newest')
+    expect(result.map((e) => e.releaseYear)).toEqual([2020, 2015, 2010])
+  })
+
+  it('"oldest" sorts by releaseYear ascending', () => {
+    const result = sortEntries(entries, 'oldest')
+    expect(result.map((e) => e.releaseYear)).toEqual([2010, 2015, 2020])
+  })
+
+  it('does not mutate the original array', () => {
+    const copy = [...entries]
+    sortEntries(entries, 'za')
+    expect(entries.map((e) => e.title)).toEqual(copy.map((e) => e.title))
+  })
+})
+
+// ── validation helpers ─────────────────────────────────────────────
+
+describe('isValidSort', () => {
+  it('returns true for valid sort options', () => {
+    expect(isValidSort('az')).toBe(true)
+    expect(isValidSort('za')).toBe(true)
+    expect(isValidSort('newest')).toBe(true)
+    expect(isValidSort('oldest')).toBe(true)
+  })
+
+  it('returns false for invalid values', () => {
+    expect(isValidSort('random')).toBe(false)
+    expect(isValidSort(null)).toBe(false)
+    expect(isValidSort(undefined)).toBe(false)
+  })
+})
+
+describe('isValidYearRange', () => {
+  it('returns true for valid year range options', () => {
+    expect(isValidYearRange('all')).toBe(true)
+    expect(isValidYearRange('2020s')).toBe(true)
+    expect(isValidYearRange('2015-2019')).toBe(true)
+    expect(isValidYearRange('2010-2014')).toBe(true)
+  })
+
+  it('returns false for invalid values', () => {
+    expect(isValidYearRange('2000s')).toBe(false)
+    expect(isValidYearRange(null)).toBe(false)
   })
 })

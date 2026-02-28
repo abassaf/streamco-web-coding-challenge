@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react'
 import { Link, useLocation } from '@tanstack/react-router'
 import { Header } from '../Header/Header'
 import { Footer } from '../Footer/Footer'
+import { BackToTop } from '../BackToTop/BackToTop'
 import styles from './PageLayout.module.css'
 
 interface Props {
@@ -14,7 +15,6 @@ export function PageLayout({ title, count, children }: Props) {
   const { pathname } = useLocation()
   const isHome = pathname === '/'
 
-  // Scroll to top on every route change
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [pathname])
@@ -32,16 +32,16 @@ export function PageLayout({ title, count, children }: Props) {
             )}
             <h1 className={styles.title}>{title}</h1>
             {count !== undefined && (
-              <span className={styles.countBadge}>{count} titles</span>
+              <span className={styles.countBadge}>{count} {count === 1 ? 'title' : 'titles'}</span>
             )}
           </div>
         </div>
       </div>
-      {/* key forces remount on route change, triggering the fade-in animation */}
       <main key={pathname} className={styles.main}>
         {children}
       </main>
       <Footer />
+      <BackToTop />
     </div>
   )
 }
