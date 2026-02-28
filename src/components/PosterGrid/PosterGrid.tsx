@@ -8,14 +8,16 @@ interface Props {
 
 export function PosterGrid({ entries }: Props) {
   return (
-    <div className={styles.grid}>
-      {entries.map((entry) => (
-        <PosterTile
-          key={entry.title}
-          title={entry.title}
-          imageUrl={entry.images['Poster Art'].url}
-        />
-      ))}
+    <div className={styles.wrapper}>
+      <div className={styles.grid}>
+        {entries.map((entry) => (
+          <PosterTile
+            key={entry.title}
+            title={entry.title}
+            imageUrl={entry.images['Poster Art'].url}
+          />
+        ))}
+      </div>
     </div>
   )
 }

@@ -7,7 +7,11 @@ interface Props {
 export function ErrorMessage({ message = 'Oops, something went wrong...' }: Props) {
   return (
     <div className={styles.container} role="alert">
-      <p className={styles.text}>{message}</p>
+      <div className={styles.card}>
+        <span className={styles.icon}>⚠️</span>
+        <h2 className={styles.heading}>Something went wrong</h2>
+        <p className={styles.text}>{message}</p>
+      </div>
     </div>
   )
 }
