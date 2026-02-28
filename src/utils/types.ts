@@ -30,3 +30,10 @@ export interface CatalogueSearch {
   sort: SortOption
   year: YearRange
 }
+
+export interface ToastItem {
+  id: number
+  message: string
+}
+
+export type ViewMode = 'grid' | 'list'

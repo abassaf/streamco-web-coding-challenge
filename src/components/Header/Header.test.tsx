@@ -1,5 +1,5 @@
 import { render, screen, waitFor } from '@testing-library/react'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import {
   createMemoryHistory,
   createRouter,
@@ -8,6 +8,7 @@ import {
   RouterProvider,
 } from '@tanstack/react-router'
 import { Header } from './Header'
+import { FavouritesProvider } from '../../utils/FavouritesContext'
 
 async function renderWithRouter(ui: React.ReactNode) {
   const rootRoute = createRootRoute({ component: () => <>{ui}</> })
@@ -18,10 +19,22 @@ async function renderWithRouter(ui: React.ReactNode) {
     history: createMemoryHistory({ initialEntries: ['/'] }),
   })
   await router.load()
-  return render(<RouterProvider router={router} />)
+  return render(
+    <FavouritesProvider>
+      <RouterProvider router={router} />
+    </FavouritesProvider>,
+  )
 }
 
 describe('Header', () => {
+  beforeEach(() => {
+    localStorage.clear()
+  })
+
+  afterEach(() => {
+    localStorage.clear()
+  })
+
   it('renders the brand name', async () => {
     await renderWithRouter(<Header />)
     await waitFor(() => expect(screen.getByText('DEMO Streaming')).toBeInTheDocument())
@@ -37,5 +50,18 @@ describe('Header', () => {
     await waitFor(() =>
       expect(screen.getByRole('button', { name: /start your free trial/i })).toBeInTheDocument(),
     )
+  })
+
+  it('shows no badge when no favourites', async () => {
+    await renderWithRouter(<Header />)
+    await waitFor(() => expect(screen.getByText('My List')).toBeInTheDocument())
+    // Badge should not be present
+    expect(screen.queryByText(/^\d+$/)).toBeNull()
+  })
+
+  it('shows badge count when favourites are present', async () => {
+    localStorage.setItem('demo-streaming-favourites', JSON.stringify(['Show A', 'Show B']))
+    await renderWithRouter(<Header />)
+    await waitFor(() => expect(screen.getByText('2')).toBeInTheDocument())
   })
 })

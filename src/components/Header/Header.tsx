@@ -1,7 +1,9 @@
 import { Link } from '@tanstack/react-router'
+import { useFavouritesContext } from '../../utils/FavouritesContext'
 import styles from './Header.module.css'
 
 export function Header() {
+  const { favourites } = useFavouritesContext()
   return (
     <header className={styles.header}>
       <div className={styles.left}>
@@ -27,11 +29,14 @@ export function Header() {
           </Link>
           <Link
             to="/my-list"
-            search={{ sort: 'az' }}
+            search={{ sort: 'az', q: '', year: 'all' }}
             className={styles.pageLink}
             activeProps={{ className: `${styles.pageLink} ${styles.pageLinkActive}` }}
           >
             My List
+            {favourites.size > 0 && (
+              <span className={styles.badge}>{favourites.size}</span>
+            )}
           </Link>
         </nav>
       </div>

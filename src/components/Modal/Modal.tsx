@@ -8,11 +8,13 @@ interface Props {
   isFavourite: boolean
   onToggleFavourite: () => void
   onClose: () => void
+  relatedEntries?: Entry[]
+  onSelectRelated?: (entry: Entry) => void
 }
 
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
 
-export function Modal({ entry, isFavourite, onToggleFavourite, onClose }: Props) {
+export function Modal({ entry, isFavourite, onToggleFavourite, onClose, relatedEntries, onSelectRelated }: Props) {
   const dialogRef = useRef<HTMLDivElement>(null)
   const closeBtnRef = useRef<HTMLButtonElement>(null)
 
@@ -52,6 +54,8 @@ export function Modal({ entry, isFavourite, onToggleFavourite, onClose }: Props)
     document.addEventListener('keydown', handler)
     return () => document.removeEventListener('keydown', handler)
   }, [])
+
+  const hasRelated = relatedEntries && relatedEntries.length > 0
 
   return createPortal(
     <div className={styles.backdrop} onClick={onClose} role="presentation">
@@ -97,6 +101,32 @@ export function Modal({ entry, isFavourite, onToggleFavourite, onClose }: Props)
             </button>
           </div>
         </div>
+
+        {hasRelated && (
+          <div className={styles.related}>
+            <h3 className={styles.relatedHeading}>More like this</h3>
+            <div className={styles.relatedScroll}>
+              {relatedEntries.map((rel) => (
+                <button
+                  key={rel.title}
+                  className={styles.relatedCard}
+                  onClick={() => onSelectRelated?.(rel)}
+                  aria-label={`View ${rel.title}`}
+                >
+                  <img
+                    className={styles.relatedPoster}
+                    src={rel.images['Poster Art'].url}
+                    alt=""
+                    width={80}
+                    height={120}
+                    loading="lazy"
+                  />
+                  <span className={styles.relatedTitle}>{rel.title}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>,
     document.body,

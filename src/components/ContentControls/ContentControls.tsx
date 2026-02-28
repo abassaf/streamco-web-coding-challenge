@@ -1,4 +1,4 @@
-import type { SortOption, YearRange } from '../../utils/types'
+import type { SortOption, YearRange, ViewMode } from '../../utils/types'
 import styles from './ContentControls.module.css'
 
 interface Props {
@@ -9,6 +9,9 @@ interface Props {
   onQChange: (q: string) => void
   onSortChange: (sort: SortOption) => void
   onYearChange: (year: YearRange) => void
+  viewMode?: ViewMode
+  onViewModeChange?: (mode: ViewMode) => void
+  onSurprise?: () => void
 }
 
 const SORT_LABELS: Record<SortOption, string> = {
@@ -28,6 +31,8 @@ const YEAR_LABELS: Record<YearRange, string> = {
 export function ContentControls({
   q, sort, year, resultCount,
   onQChange, onSortChange, onYearChange,
+  viewMode, onViewModeChange,
+  onSurprise,
 }: Props) {
   return (
     <div className={styles.bar}>
@@ -66,6 +71,40 @@ export function ContentControls({
               <option key={key} value={key}>{YEAR_LABELS[key]}</option>
             ))}
           </select>
+
+          {viewMode !== undefined && onViewModeChange && (
+            <div className={styles.viewToggle} role="group" aria-label="View mode">
+              <button
+                className={`${styles.viewBtn} ${viewMode === 'grid' ? styles.viewBtnActive : ''}`}
+                onClick={() => onViewModeChange('grid')}
+                aria-label="Grid view"
+                aria-pressed={viewMode === 'grid'}
+                title="Grid view"
+              >
+                ⊞
+              </button>
+              <button
+                className={`${styles.viewBtn} ${viewMode === 'list' ? styles.viewBtnActive : ''}`}
+                onClick={() => onViewModeChange('list')}
+                aria-label="List view"
+                aria-pressed={viewMode === 'list'}
+                title="List view"
+              >
+                ☰
+              </button>
+            </div>
+          )}
+
+          {onSurprise && (
+            <button
+              className={styles.surpriseBtn}
+              onClick={onSurprise}
+              aria-label="Surprise me — open a random title"
+              title="Surprise me"
+            >
+              🎲
+            </button>
+          )}
         </div>
 
         <span className={styles.resultCount} aria-live="polite">

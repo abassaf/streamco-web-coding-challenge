@@ -3,6 +3,7 @@ import { Link, useLocation } from '@tanstack/react-router'
 import { Header } from '../Header/Header'
 import { Footer } from '../Footer/Footer'
 import { BackToTop } from '../BackToTop/BackToTop'
+import { ToastContainer } from '../Toast/Toast'
 import styles from './PageLayout.module.css'
 
 interface Props {
@@ -42,6 +43,7 @@ export function PageLayout({ title, count, children }: Props) {
       </main>
       <Footer />
       <BackToTop />
+      <ToastContainer />
     </div>
   )
 }

@@ -1,35 +1,63 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useCallback } from 'react'
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
 import { PageLayout } from '../components/PageLayout/PageLayout'
 import { PosterGrid } from '../components/PosterGrid/PosterGrid'
+import { ListView } from '../components/ListView/ListView'
 import { ContentControls } from '../components/ContentControls/ContentControls'
 import { LoadingSpinner } from '../components/LoadingSpinner/LoadingSpinner'
 import { ErrorMessage } from '../components/ErrorMessage/ErrorMessage'
 import { Modal } from '../components/Modal/Modal'
 import { useAllEntries } from '../utils/useFeed'
-import { useFavourites } from '../utils/useFavourites'
-import { sortEntries } from '../utils/feed'
+import { useFavouritesContext } from '../utils/FavouritesContext'
+import { useViewMode } from '../utils/useViewMode'
+import { searchEntries, filterByYearRange, sortEntries } from '../utils/feed'
 import type { Entry } from '../utils/types'
 import styles from './MyListPage.module.css'
 
 export function MyListPage() {
-  const { sort } = useSearch({ from: '/my-list' })
+  const { q, sort, year } = useSearch({ from: '/my-list' })
   const navigate = useNavigate()
   const { entries: allEntries, loading, error } = useAllEntries()
-  const { favourites, toggleFavourite, isFavourite } = useFavourites()
+  const { favourites, toggleFavourite, isFavourite } = useFavouritesContext()
+  const [viewMode, setViewMode] = useViewMode()
   const [selectedEntry, setSelectedEntry] = useState<Entry | null>(null)
 
+  const hasFavourites = useMemo(
+    () => allEntries.some((e) => favourites.has(e.title)),
+    [allEntries, favourites],
+  )
+
   const myEntries = useMemo(() => {
-    const favoured = allEntries.filter((e) => favourites.has(e.title))
-    return sortEntries(favoured, sort)
-  }, [allEntries, favourites, sort])
+    let result = allEntries.filter((e) => favourites.has(e.title))
+    if (q) result = searchEntries(result, q)
+    result = filterByYearRange(result, year)
+    return sortEntries(result, sort)
+  }, [allEntries, favourites, q, sort, year])
+
+  const relatedEntries = useMemo((): Entry[] => {
+    if (!selectedEntry) return []
+    return allEntries
+      .filter(
+        (e) =>
+          e.title !== selectedEntry.title &&
+          e.programType === selectedEntry.programType &&
+          Math.abs(e.releaseYear - selectedEntry.releaseYear) <= 5,
+      )
+      .sort(() => Math.random() - 0.5)
+      .slice(0, 6)
+  }, [allEntries, selectedEntry])
+
+  const handleSurprise = useCallback(() => {
+    if (myEntries.length === 0) return
+    setSelectedEntry(myEntries[Math.floor(Math.random() * myEntries.length)])
+  }, [myEntries])
 
   return (
     <PageLayout title="My List" count={loading ? undefined : myEntries.length}>
       {loading && <LoadingSpinner />}
       {error   && <ErrorMessage message={error} />}
 
-      {!loading && !error && myEntries.length === 0 && (
+      {!loading && !error && !hasFavourites && (
         <div className={styles.empty}>
           <div className={styles.emptyCard}>
             <span className={styles.emptyIcon}>🎬</span>
@@ -45,23 +73,35 @@ export function MyListPage() {
         </div>
       )}
 
-      {!loading && !error && myEntries.length > 0 && (
+      {!loading && !error && hasFavourites && (
         <>
           <ContentControls
-            q=""
+            q={q}
             sort={sort}
-            year="all"
+            year={year}
             resultCount={myEntries.length}
-            onQChange={() => {/* no search on My List */}}
-            onSortChange={(v) => navigate({ to: '/my-list', search: { sort: v } })}
-            onYearChange={() => {/* no year filter on My List */}}
+            onQChange={(v) => navigate({ to: '/my-list', search: { q: v, sort, year } })}
+            onSortChange={(v) => navigate({ to: '/my-list', search: { q, sort: v, year } })}
+            onYearChange={(v) => navigate({ to: '/my-list', search: { q, sort, year: v } })}
+            viewMode={viewMode}
+            onViewModeChange={setViewMode}
+            onSurprise={handleSurprise}
           />
-          <PosterGrid
-            entries={myEntries}
-            onSelect={setSelectedEntry}
-            favourites={favourites}
-            onToggleFavourite={toggleFavourite}
-          />
+          {viewMode === 'grid' ? (
+            <PosterGrid
+              entries={myEntries}
+              onSelect={setSelectedEntry}
+              favourites={favourites}
+              onToggleFavourite={toggleFavourite}
+            />
+          ) : (
+            <ListView
+              entries={myEntries}
+              onSelect={setSelectedEntry}
+              favourites={favourites}
+              onToggleFavourite={toggleFavourite}
+            />
+          )}
         </>
       )}
 
@@ -71,6 +111,8 @@ export function MyListPage() {
           isFavourite={isFavourite(selectedEntry.title)}
           onToggleFavourite={() => toggleFavourite(selectedEntry.title)}
           onClose={() => setSelectedEntry(null)}
+          relatedEntries={relatedEntries}
+          onSelectRelated={setSelectedEntry}
         />
       )}
     </PageLayout>

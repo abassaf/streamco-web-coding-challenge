@@ -43,9 +43,7 @@ const myListRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/my-list',
   component: MyListPage,
-  validateSearch: (search: Record<string, unknown>): { sort: CatalogueSearch['sort'] } => ({
-    sort: isValidSort(search.sort) ? search.sort : 'az',
-  }),
+  validateSearch: validateCatalogueSearch,
 })
 
 const routeTree = rootRoute.addChildren([homeRoute, seriesRoute, moviesRoute, myListRoute])
