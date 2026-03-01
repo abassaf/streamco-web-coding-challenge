@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { useFeed } from '../hooks/useFeed'
+import { useDebounce } from '../hooks/useDebounce'
 import { useTitle } from '../hooks/useTitle'
 import { PosterGrid } from '../components/PosterGrid'
 import { SearchInput } from '../components/SearchInput'
@@ -10,7 +11,8 @@ import './CataloguePage.css'
 export function MoviesPage() {
   useTitle('Popular Movies — DEMO Streaming')
   const [search, setSearch] = useState('')
-  const { entries, loading, error, retry } = useFeed('movie', search)
+  const debouncedSearch = useDebounce(search, 300)
+  const { entries, loading, error, retry } = useFeed('movie', debouncedSearch)
 
   return (
     <>
@@ -22,7 +24,10 @@ export function MoviesPage() {
         <SearchInput value={search} onChange={setSearch} />
         {loading && <p>Loading...</p>}
         {error && <ErrorMessage onRetry={retry} />}
-        {!loading && !error && <PosterGrid entries={entries} />}
+        {!loading && !error && entries.length === 0 && (
+          <p className="no-results">No movies found for &ldquo;{debouncedSearch}&rdquo;</p>
+        )}
+        {!loading && !error && entries.length > 0 && <PosterGrid entries={entries} />}
       </div>
     </>
   )

@@ -18,6 +18,12 @@
   color: #80bfff;
 }
 
+.no-results {
+  color: #888;
+  font-size: 0.95rem;
+  padding: 1rem 0;
+}
+
 @media (max-width: 768px) {
   .catalogue-content {
     padding: 1.5rem 1rem;
