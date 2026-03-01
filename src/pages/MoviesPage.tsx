@@ -1,32 +1,13 @@
-import { useState, useEffect } from 'react'
 import { Link } from '@tanstack/react-router'
-import { fetchFeed, getEntriesByType } from '../utils/feed'
+import { useFeed } from '../hooks/useFeed'
+import { useTitle } from '../hooks/useTitle'
 import { PosterGrid } from '../components/PosterGrid'
-import type { FeedEntry } from '../types'
+import { ErrorMessage } from '../components/ErrorMessage'
 import './CataloguePage.css'
 
 export function MoviesPage() {
-  const [entries, setEntries] = useState<FeedEntry[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    let cancelled = false
-    fetchFeed()
-      .then((all) => {
-        if (!cancelled) {
-          setEntries(getEntriesByType(all, 'movie'))
-          setLoading(false)
-        }
-      })
-      .catch((err) => {
-        if (!cancelled) {
-          setError(err.message)
-          setLoading(false)
-        }
-      })
-    return () => { cancelled = true }
-  }, [])
+  useTitle('Popular Movies — DEMO Streaming')
+  const { entries, loading, error, retry } = useFeed('movie')
 
   return (
     <>
@@ -36,7 +17,7 @@ export function MoviesPage() {
       <div className="catalogue">
         <Link to="/" className="catalogue-back">&larr; Back</Link>
         {loading && <p>Loading...</p>}
-        {error && <p>Oops, something went wrong.</p>}
+        {error && <ErrorMessage onRetry={retry} />}
         {!loading && !error && <PosterGrid entries={entries} />}
       </div>
     </>

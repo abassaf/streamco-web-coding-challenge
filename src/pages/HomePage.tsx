@@ -1,7 +1,9 @@
 import { Link } from '@tanstack/react-router'
+import { useTitle } from '../hooks/useTitle'
 import './HomePage.css'
 
 export function HomePage() {
+  useTitle('DEMO Streaming')
   return (
     <main>
       <section className="sub-header">

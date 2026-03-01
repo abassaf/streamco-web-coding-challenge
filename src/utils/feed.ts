@@ -12,9 +12,16 @@ export async function fetchFeed(): Promise<FeedEntry[]> {
 export function getEntriesByType(
   entries: FeedEntry[],
   type: 'series' | 'movie',
+  search = '',
 ): FeedEntry[] {
-  return entries
+  let filtered = entries
     .filter((e) => e.programType === type && e.releaseYear >= 2010)
     .sort((a, b) => a.title.localeCompare(b.title))
-    .slice(0, 21)
+
+  if (search.trim()) {
+    const q = search.toLowerCase()
+    filtered = filtered.filter((e) => e.title.toLowerCase().includes(q))
+  }
+
+  return filtered.slice(0, 21)
 }
