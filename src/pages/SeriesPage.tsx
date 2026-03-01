@@ -5,6 +5,7 @@ import { useDebounce } from '../hooks/useDebounce'
 import { useTitle } from '../hooks/useTitle'
 import { PosterGrid } from '../components/PosterGrid'
 import { SearchInput } from '../components/SearchInput'
+import { LoadingSpinner } from '../components/LoadingSpinner'
 import { ErrorMessage } from '../components/ErrorMessage'
 import './CataloguePage.css'
 
@@ -22,7 +23,7 @@ export function SeriesPage() {
       <div className="catalogue-content">
         <Link to="/" className="back-link">&larr; Back</Link>
         <SearchInput value={search} onChange={setSearch} />
-        {loading && <p>Loading...</p>}
+        {loading && <LoadingSpinner />}
         {error && <ErrorMessage onRetry={retry} />}
         {!loading && !error && entries.length === 0 && (
           <p className="no-results">No series found for &ldquo;{debouncedSearch}&rdquo;</p>
