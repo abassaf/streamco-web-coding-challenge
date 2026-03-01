@@ -14,8 +14,8 @@ export function MoviesPage() {
       <section className="sub-header">
         <h1>Popular Movies</h1>
       </section>
-      <div className="catalogue">
-        <Link to="/" className="catalogue-back">&larr; Back</Link>
+      <div className="catalogue-content">
+        <Link to="/" className="back-link">&larr; Back</Link>
         {loading && <p>Loading...</p>}
         {error && <ErrorMessage onRetry={retry} />}
         {!loading && !error && <PosterGrid entries={entries} />}

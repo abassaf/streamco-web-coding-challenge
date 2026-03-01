@@ -1,17 +1,24 @@
 *,
 *::before,
 *::after {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 body {
-  background: #0f0f0f;
-  color: #e0e0e0;
-  font-family: 'Raleway', sans-serif;
+  font-family: 'Raleway', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   min-height: 100vh;
+  color: #e8e8e8;
+  background: #0f0f0f;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 a {
@@ -19,12 +26,12 @@ a {
   text-decoration: none;
 }
 
-button {
-  font-family: inherit;
+img {
+  max-width: 100%;
+  display: block;
 }
 
-.app-layout {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+:focus-visible {
+  outline: 2px solid #4da3ff;
+  outline-offset: 2px;
 }

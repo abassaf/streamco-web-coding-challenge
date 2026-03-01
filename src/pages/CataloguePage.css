@@ -1,30 +1,32 @@
-.catalogue {
+.catalogue-content {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 1.5rem 2rem;
+  padding: 2rem;
+  flex: 1;
 }
 
-.catalogue-back {
+.back-link {
   display: inline-block;
-  font-size: 0.85rem;
-  color: #aaa;
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #4da3ff;
   transition: color 0.2s;
 }
 
-.catalogue-back:hover {
-  color: #fff;
+.back-link:hover {
+  color: #80bfff;
 }
 
 @media (max-width: 768px) {
-  .catalogue {
-    padding: 1.5rem 1.25rem;
+  .catalogue-content {
+    padding: 1.5rem 1rem;
   }
 }
 
 @media (max-width: 480px) {
-  .catalogue {
-    padding: 1rem;
+  .catalogue-content {
+    padding: 1rem 0.75rem;
   }
 
   .sub-header {
