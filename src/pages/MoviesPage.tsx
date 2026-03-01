@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from '@tanstack/react-router'
 import { fetchFeed, getEntriesByType } from '../utils/feed'
+import { PosterGrid } from '../components/PosterGrid'
 import type { FeedEntry } from '../types'
 import './CataloguePage.css'
 
@@ -36,9 +37,7 @@ export function MoviesPage() {
         <Link to="/" className="catalogue-back">&larr; Back</Link>
         {loading && <p>Loading...</p>}
         {error && <p>Oops, something went wrong.</p>}
-        {!loading && !error && entries.map((e) => (
-          <p key={e.title}>{e.title}</p>
-        ))}
+        {!loading && !error && <PosterGrid entries={entries} />}
       </div>
     </>
   )
