@@ -25,6 +25,51 @@
   color: #fff;
 }
 
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.header-nav-link {
+  position: relative;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.75);
+  padding: 0.25rem 0.75rem;
+  transition: color 0.2s;
+}
+
+.header-nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0.75rem;
+  right: 0.75rem;
+  height: 2px;
+  background: #fff;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.header-nav-link:hover {
+  color: #fff;
+}
+
+.header-nav-link--active {
+  color: #fff;
+}
+
+.header-nav-link--active::after {
+  opacity: 1;
+}
+
 .header-actions {
   display: flex;
   align-items: center;

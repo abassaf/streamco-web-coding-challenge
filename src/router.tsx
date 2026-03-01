@@ -1,14 +1,13 @@
-import {
-  createRouter,
-  createRootRoute,
-  createRoute,
-} from '@tanstack/react-router'
+import { createRouter, createRootRoute, createRoute } from '@tanstack/react-router'
 import { Layout } from './components/Layout'
 import { HomePage } from './pages/HomePage'
 import { SeriesPage } from './pages/SeriesPage'
 import { MoviesPage } from './pages/MoviesPage'
+import { ComingSoonPage } from './pages/ComingSoonPage'
 
-const rootRoute = createRootRoute({ component: Layout })
+const rootRoute = createRootRoute({
+  component: Layout,
+})
 
 const homeRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -28,7 +27,18 @@ const moviesRoute = createRoute({
   component: MoviesPage,
 })
 
-const routeTree = rootRoute.addChildren([homeRoute, seriesRoute, moviesRoute])
+const comingSoonRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/coming-soon/$feature',
+  component: ComingSoonPage,
+})
+
+const routeTree = rootRoute.addChildren([
+  homeRoute,
+  seriesRoute,
+  moviesRoute,
+  comingSoonRoute,
+])
 
 export const router = createRouter({ routeTree })
 

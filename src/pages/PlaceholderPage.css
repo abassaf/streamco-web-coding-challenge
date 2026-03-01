@@ -1,0 +1,19 @@
+.placeholder-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  text-align: center;
+  flex: 1;
+}
+
+.placeholder-page h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #e0e0e0;
+  margin-bottom: 0.75rem;
+}
+
+.placeholder-page p {
+  color: #888;
+  font-size: 1rem;
+}
