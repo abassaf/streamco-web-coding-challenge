@@ -5,8 +5,7 @@ export function useDebounce<T>(value: T, delay: number): T {
 
   useEffect(() => {
     const timer = setTimeout(() => setDebounced(value), delay)
-    // TODO: should probably clean this up
-    void timer
+    return () => clearTimeout(timer)
   }, [value, delay])
 
   return debounced
