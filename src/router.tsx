@@ -5,6 +5,7 @@ import {
   Link,
   Outlet,
 } from '@tanstack/react-router'
+import { HomePage } from './pages/HomePage'
 import './components/Header.css'
 import './components/Footer.css'
 
@@ -61,7 +62,7 @@ const rootRoute = createRootRoute({ component: Layout })
 const homeRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
-  component: () => <p>Home</p>,
+  component: HomePage,
 })
 
 const seriesRoute = createRoute({
