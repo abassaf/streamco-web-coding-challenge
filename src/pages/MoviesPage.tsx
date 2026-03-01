@@ -1,0 +1,45 @@
+import { useState, useEffect } from 'react'
+import { Link } from '@tanstack/react-router'
+import { fetchFeed, getEntriesByType } from '../utils/feed'
+import type { FeedEntry } from '../types'
+import './CataloguePage.css'
+
+export function MoviesPage() {
+  const [entries, setEntries] = useState<FeedEntry[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    fetchFeed()
+      .then((all) => {
+        if (!cancelled) {
+          setEntries(getEntriesByType(all, 'movie'))
+          setLoading(false)
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setError(err.message)
+          setLoading(false)
+        }
+      })
+    return () => { cancelled = true }
+  }, [])
+
+  return (
+    <>
+      <section className="sub-header">
+        <h1>Popular Movies</h1>
+      </section>
+      <div className="catalogue">
+        <Link to="/" className="catalogue-back">&larr; Back</Link>
+        {loading && <p>Loading...</p>}
+        {error && <p>Oops, something went wrong.</p>}
+        {!loading && !error && entries.map((e) => (
+          <p key={e.title}>{e.title}</p>
+        ))}
+      </div>
+    </>
+  )
+}

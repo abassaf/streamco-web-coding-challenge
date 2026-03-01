@@ -1,0 +1,17 @@
+.catalogue {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+}
+
+.catalogue-back {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: #aaa;
+  margin-bottom: 1rem;
+  transition: color 0.2s;
+}
+
+.catalogue-back:hover {
+  color: #fff;
+}

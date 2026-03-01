@@ -6,6 +6,8 @@ import {
   Outlet,
 } from '@tanstack/react-router'
 import { HomePage } from './pages/HomePage'
+import { SeriesPage } from './pages/SeriesPage'
+import { MoviesPage } from './pages/MoviesPage'
 import './components/Header.css'
 import './components/Footer.css'
 
@@ -68,13 +70,13 @@ const homeRoute = createRoute({
 const seriesRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/series',
-  component: () => <p>Series</p>,
+  component: SeriesPage,
 })
 
 const moviesRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/movies',
-  component: () => <p>Movies</p>,
+  component: MoviesPage,
 })
 
 const routeTree = rootRoute.addChildren([homeRoute, seriesRoute, moviesRoute])
