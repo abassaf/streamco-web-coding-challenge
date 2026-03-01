@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { FeedEntry } from '../types'
 import { PosterTile } from './PosterTile'
+import { Modal } from './Modal'
 import './PosterGrid.css'
 
 interface PosterGridProps {
@@ -22,9 +23,7 @@ export function PosterGrid({ entries }: PosterGridProps) {
         ))}
       </div>
       {selected && (
-        <div style={{ display: 'none' }}>
-          {/* TODO: modal component */}
-        </div>
+        <Modal entry={selected} onClose={() => setSelected(null)} />
       )}
     </>
   )
