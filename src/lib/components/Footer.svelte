@@ -12,10 +12,10 @@
       </a>
     </div>
     <div class="store-links">
-      <a href="https://apps.apple.com" class="store-link" aria-label="App Store" target="_blank" rel="noopener noreferrer">
+      <a href="https://apps.apple.com/au/app/stan/id948095331" class="store-link" aria-label="App Store" target="_blank" rel="noopener noreferrer">
         <img src="/store/app-store.svg" alt="App Store" />
       </a>
-      <a href="https://play.google.com" class="store-link" aria-label="Play Store" target="_blank" rel="noopener noreferrer">
+      <a href="https://play.google.com/store/apps/details?id=au.com.stan.and" class="store-link" aria-label="Play Store" target="_blank" rel="noopener noreferrer">
         <img src="/store/play-store.svg" alt="Play Store" />
       </a>
       <a href="https://www.microsoft.com/en-us/windows" class="store-link" aria-label="Windows Store" target="_blank" rel="noopener noreferrer">
