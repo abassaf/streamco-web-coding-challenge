@@ -6,16 +6,22 @@
   let seriesImage = '';
   let moviesImage = '';
 
+  function randomEntry(arr: FeedEntry[]): FeedEntry | undefined {
+    return arr.length > 0 ? arr[Math.floor(Math.random() * arr.length)] : undefined;
+  }
+
   onMount(async () => {
     try {
       const data = await fetchFeed();
       const series = filterEntries(data.entries, 'series');
       const movies = filterEntries(data.entries, 'movie');
-      if (series.length > 0) {
-        seriesImage = series[0].images['Poster Art'].url;
+      const seriesPick = randomEntry(series);
+      const moviesPick = randomEntry(movies);
+      if (seriesPick) {
+        seriesImage = seriesPick.images['Poster Art'].url;
       }
-      if (movies.length > 0) {
-        moviesImage = movies[0].images['Poster Art'].url;
+      if (moviesPick) {
+        moviesImage = moviesPick.images['Poster Art'].url;
       }
     } catch {
       // Use fallback colors only
