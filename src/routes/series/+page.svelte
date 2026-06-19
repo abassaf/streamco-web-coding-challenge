@@ -2,14 +2,21 @@
   import { onMount } from 'svelte';
   import type { FeedEntry } from '$lib/types/feed';
   import { fetchFeed, filterEntries } from '$lib/services/api';
+  import placeholderImg from '$assets/placeholder.png';
 
   let entries: FeedEntry[] = [];
   let loading = true;
   let error: string | null = null;
+  let brokenImages: Set<number> = new Set();
+
+  function handleImageError(idx: number) {
+    brokenImages = new Set(brokenImages).add(idx);
+  }
 
   async function load() {
     loading = true;
     error = null;
+    brokenImages = new Set();
     try {
       const data = await fetchFeed();
       entries = filterEntries(data.entries, 'series');
@@ -48,14 +55,21 @@
   </div>
 {:else}
   <div class="entries-grid">
-    {#each entries as entry}
+    {#each entries as entry, idx}
       <div class="entry-card">
-        <img
-          class="entry-card-image"
-          src={entry.images['Poster Art'].url}
-          alt={entry.title}
-          loading="lazy"
-        />
+        {#if brokenImages.has(idx)}
+          <div class="entry-card-image entry-card-image--fallback">
+            <img src={placeholderImg} alt="" class="entry-card-fallback-img" />
+          </div>
+        {:else}
+          <img
+            class="entry-card-image"
+            src={entry.images['Poster Art'].url}
+            alt={entry.title}
+            loading="lazy"
+            on:error={() => handleImageError(idx)}
+          />
+        {/if}
         <div class="entry-card-title">{entry.title}</div>
       </div>
     {/each}
