@@ -56,7 +56,7 @@
 {:else}
   <div class="entries-grid">
     {#each entries as entry, idx}
-      <div class="entry-card">
+      <a href="/series/{encodeURIComponent(entry.title)}" class="entry-card">
         {#if brokenImages.has(idx)}
           <div class="entry-card-image entry-card-image--fallback">
             <img src={placeholderImg} alt="" class="entry-card-fallback-img" />
@@ -71,7 +71,7 @@
           />
         {/if}
         <div class="entry-card-title">{entry.title}</div>
-      </div>
+      </a>
     {/each}
   </div>
 {/if}

@@ -21,6 +21,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
 }
 
 body {
@@ -198,6 +199,8 @@ img {
   overflow: hidden;
   background-color: var(--color-bg-elevated);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: block;
+  cursor: pointer;
 }
 
 .entry-card:hover {
@@ -404,7 +407,7 @@ img {
   }
 
   .main {
-    padding: 32px 0;
+    padding: calc(var(--header-height) + 16px) 0 32px 0;
   }
 
   .store-links {

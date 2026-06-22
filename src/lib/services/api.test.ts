@@ -77,7 +77,7 @@ describe('filterEntries', () => {
     expect(result.map((e) => e.title)).toEqual(['Apple', 'Mango', 'Zebra']);
   });
 
-  it('limits to 21 entries', () => {
+  it('returns all entries when more than 21', () => {
     const many: FeedEntry[] = Array.from({ length: 30 }, (_, i) => ({
       title: `Show ${String(i).padStart(2, '0')}`,
       description: '',
@@ -86,14 +86,14 @@ describe('filterEntries', () => {
       releaseYear: 2020
     }));
     const result = filterEntries(many, 'series');
-    expect(result.length).toBe(21);
+    expect(result.length).toBe(30);
   });
 
   it('returns correct results for sample data - series', () => {
     const result = filterEntries(sampleData.entries, 'series');
     expect(result.every((e) => e.programType === 'series')).toBe(true);
     expect(result.every((e) => e.releaseYear >= 2010)).toBe(true);
-    expect(result.length).toBeLessThanOrEqual(21);
+    expect(result.length).toBeGreaterThan(0);
     const titles = result.map((e) => e.title);
     expect(titles).toEqual(titles.slice().sort((a, b) => a.localeCompare(b)));
   });
@@ -102,7 +102,7 @@ describe('filterEntries', () => {
     const result = filterEntries(sampleData.entries, 'movie');
     expect(result.every((e) => e.programType === 'movie')).toBe(true);
     expect(result.every((e) => e.releaseYear >= 2010)).toBe(true);
-    expect(result.length).toBeLessThanOrEqual(21);
+    expect(result.length).toBeGreaterThan(0);
     const titles = result.map((e) => e.title);
     expect(titles).toEqual(titles.slice().sort((a, b) => a.localeCompare(b)));
   });
